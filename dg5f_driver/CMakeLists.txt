@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.12)
 project(dg5f_driver)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -13,7 +13,11 @@ find_package(delto_hardware REQUIRED)
 
 # dg5f_operator_driver executable
 add_executable(dg5f_operator_driver src/dg5f_operator_driver.cpp)
-ament_target_dependencies(dg5f_operator_driver rclcpp trajectory_msgs sensor_msgs)
+target_link_libraries(dg5f_operator_driver
+  rclcpp::rclcpp
+  ${trajectory_msgs_TARGETS}
+  ${sensor_msgs_TARGETS}
+)
 
 target_include_directories(dg5f_operator_driver PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
