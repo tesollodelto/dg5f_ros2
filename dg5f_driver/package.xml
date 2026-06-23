@@ -17,6 +17,7 @@
   <depend>delto_hardware</depend>
   <depend>pluginlib</depend>
   <depend>hardware_interface</depend>
+  <exec_depend>control_msgs</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

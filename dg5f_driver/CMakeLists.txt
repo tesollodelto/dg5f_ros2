@@ -26,9 +26,11 @@ install(TARGETS
 )
 
 install(
-  PROGRAMS 
+  PROGRAMS
   script/dg5f_left_jtc_test.py
   script/dg5f_right_jtc_test.py
+  script/dg5f_left_jtc_action_test.py
+  script/dg5f_right_jtc_action_test.py
   script/dg5f_left_pid_test.py
   script/dg5f_right_pid_test.py
   script/dg5f_left_pid_all_test.py
