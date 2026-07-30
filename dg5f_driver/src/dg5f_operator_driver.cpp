@@ -26,7 +26,7 @@ std::vector<std::string> joint_names_right = {
 
 class dg5fDriver : public rclcpp::Node {
  public:
-  dg5fDriver() : Node("dg5FDriver") {
+  dg5fDriver() : Node("dg5f_operator_driver") {
     this->declare_parameter<std::string>("ip", "169.254.186.72");
     this->declare_parameter<int>("port", 502);
     this->declare_parameter<std::string>("hand_type", "right");
@@ -46,14 +46,10 @@ class dg5fDriver : public rclcpp::Node {
     timer_ = this->create_wall_timer(
         50ms, std::bind(&dg5fDriver::timer_callback, this));
 
-    try {
-      delto_client_ = std::make_unique<DG5F_TCP>(ip_, port_);
-      delto_client_->connect();
-    } catch (const boost::system::system_error& e) {
-      if (e.code() != boost::asio::error::operation_aborted &&
-          e.code() != boost::asio::error::interrupted) {
-        throw;
-      }
+    delto_client_ = std::make_unique<DG5F_TCP>(ip_, port_);
+    if (!delto_client_->connect()) {
+      RCLCPP_ERROR(this->get_logger(),
+                   "Failed to connect to %s:%d", ip_.c_str(), port_);
     }
   }
 
@@ -77,12 +73,28 @@ class dg5fDriver : public rclcpp::Node {
       std::cout << value << " ";
     }
 
-    delto_client_->start_control();
+    // NOTE: msg->data is printed but never applied -- this driver has no
+    // set_position_rad() call, so commanded targets are discarded.
+    try {
+      delto_client_->start_control();
+    } catch (const std::exception& e) {
+      RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 1000,
+                           "Modbus write failed: %s", e.what());
+    }
     std::cout << std::endl;
   }
 
   void timer_callback() {
-    data = delto_client_->get_data();
+    // A Modbus timeout or exception response throws. Left uncaught it
+    // propagates out of the executor and terminates the process, so one
+    // dropped frame used to kill the node.
+    try {
+      data = delto_client_->get_data();
+    } catch (const std::exception& e) {
+      RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 1000,
+                           "Modbus read failed: %s", e.what());
+      return;
+    }
     // this->get_logger().info("Received data fr som DG5F");S?
     RCLCPP_INFO(this->get_logger(), "Received data from DG5F");
     // Publish joint states
@@ -121,10 +133,16 @@ int main(int argc, char* argv[]) {
   rclcpp::executors::MultiThreadedExecutor executor(rclcpp::ExecutorOptions(),
                                                     2);
 
-  auto node = std::make_shared<dg5fDriver>();
-
-  executor.add_node(node);
-  executor.spin();
+  try {
+    auto node = std::make_shared<dg5fDriver>();
+    executor.add_node(node);
+    executor.spin();
+  } catch (const std::exception& e) {
+    RCLCPP_ERROR(rclcpp::get_logger("dg5fDriver"),
+                 "Fatal error: %s", e.what());
+    rclcpp::shutdown();
+    return 1;
+  }
 
   rclcpp::shutdown();
   return 0;
