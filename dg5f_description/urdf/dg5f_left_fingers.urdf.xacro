@@ -14,9 +14,16 @@
   <xacro:macro name="dg5f_left_tip_default" params="prefix finger_num parent_link origin_xyz origin_rpy">
     <link name="${prefix}ll_dg_${finger_num}_tip">
       <inertial>
-        <origin xyz="0.0038063 5.479E-07 0.007157" rpy="0.0 0.0 0.0" />
-        <inertia ixx="3.2445E-07" ixy="2.1191E-12" ixz="1.3375E-08" iyy="1.9895E-07" iyz="-3.0731E-11" izz="2.5698E-07" />
-        <mass value="0.005" />
+        <xacro:if value="${finger_num == 1}">
+          <origin xyz="-5.479E-07 -0.007157 0.0038063" rpy="0.0 0.0 0.0" />
+          <inertia ixx="1.9895E-07" ixy="-3.0731E-11" ixz="-2.1191E-12" iyy="2.5698E-07" iyz="-1.3375E-08" izz="3.2445E-07" />
+          <mass value="0.005" />
+        </xacro:if>
+        <xacro:unless value="${finger_num == 1}">
+          <origin xyz="0.0038063 5.479E-07 0.007157" rpy="0.0 0.0 0.0" />
+          <inertia ixx="3.2445E-07" ixy="2.1191E-12" ixz="1.3375E-08" iyy="1.9895E-07" iyz="-3.0731E-11" izz="2.5698E-07" />
+          <mass value="0.005" />
+        </xacro:unless>
       </inertial>
       <visual>
         <origin xyz="0 0 0" rpy="${origin_rpy}" />
@@ -42,9 +49,16 @@
   <xacro:macro name="dg5f_left_tip_type1" params="prefix finger_num parent_link origin_xyz origin_rpy">
     <link name="${prefix}ll_dg_${finger_num}_tip">
       <inertial>
-        <origin xyz="0.0038063 5.479E-07 0.007157" rpy="0.0 0.0 0.0" />
-        <inertia ixx="3.2445E-07" ixy="2.1191E-12" ixz="1.3375E-08" iyy="1.9895E-07" iyz="-3.0731E-11" izz="2.5698E-07" />
-        <mass value="0.005" />
+        <xacro:if value="${finger_num == 1}">
+          <origin xyz="-5.479E-07 -0.007157 0.0038063" rpy="0.0 0.0 0.0" />
+          <inertia ixx="1.9895E-07" ixy="-3.0731E-11" ixz="-2.1191E-12" iyy="2.5698E-07" iyz="-1.3375E-08" izz="3.2445E-07" />
+          <mass value="0.005" />
+        </xacro:if>
+        <xacro:unless value="${finger_num == 1}">
+          <origin xyz="0.0038063 5.479E-07 0.007157" rpy="0.0 0.0 0.0" />
+          <inertia ixx="3.2445E-07" ixy="2.1191E-12" ixz="1.3375E-08" iyy="1.9895E-07" iyz="-3.0731E-11" izz="2.5698E-07" />
+          <mass value="0.005" />
+        </xacro:unless>
       </inertial>
       <visual>
         <origin xyz="0 0 0" rpy="${origin_rpy}" />
@@ -296,9 +310,9 @@
 
     <link name="${prefix}ll_dg_2_4">
       <inertial>
-        <origin xyz="-4.1906E-09 0.00063455 0.01293" rpy="0 0 0" />
+        <origin xyz="-0.00070816 0.00043036 0.017842" rpy="0.0 0.0 0.0" />
+        <inertia ixx="2.8592E-06" ixy="-5.9306E-09" ixz="2.1028E-07" iyy="2.3907E-06" iyz="1.8286E-07" izz="1.6592E-06" />
         <mass value="0.0266" />
-        <inertia ixx="3.8312E-07" ixy="2.4103E-13" ixz="-1.912E-13" iyy="2.4511E-07" iyz="3.0329E-08" izz="4.2916E-07" />
       </inertial>
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0" />
@@ -354,7 +368,7 @@
       <parent link="${prefix}ll_dg_palm" />
       <child link="${prefix}ll_dg_3_1" />
       <axis xyz="1 0 0" />
-      <limit lower="-0.6108652381980153" upper="0.6108652381980153" effort="2.0" velocity="7.853981633974483"/>
+      <limit lower="-0.4363323129985824" upper="0.4363323129985824" effort="2.0" velocity="7.853981633974483"/>
     </joint>
 
     <link name="${prefix}ll_dg_3_2">
@@ -413,9 +427,9 @@
 
     <link name="${prefix}ll_dg_3_4">
       <inertial>
-        <origin xyz="-4.1906E-09 0.00063455 0.01293" rpy="0 0 0" />
+        <origin xyz="-0.00070816 0.00043036 0.017842" rpy="0.0 0.0 0.0" />
+        <inertia ixx="2.8592E-06" ixy="-5.9306E-09" ixz="2.1028E-07" iyy="2.3907E-06" iyz="1.8286E-07" izz="1.6592E-06" />
         <mass value="0.0266" />
-        <inertia ixx="3.8312E-07" ixy="2.4103E-13" ixz="-1.912E-13" iyy="2.4511E-07" iyz="3.0329E-08" izz="4.2916E-07" />
       </inertial>
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0" />
@@ -530,9 +544,9 @@
 
     <link name="${prefix}ll_dg_4_4">
       <inertial>
-        <origin xyz="-4.1906E-09 0.00063455 0.01293" rpy="0 0 0" />
+        <origin xyz="-0.00070816 0.00043036 0.017842" rpy="0.0 0.0 0.0" />
+        <inertia ixx="2.8592E-06" ixy="-5.9306E-09" ixz="2.1028E-07" iyy="2.3907E-06" iyz="1.8286E-07" izz="1.6592E-06" />
         <mass value="0.0266" />
-        <inertia ixx="3.8312E-07" ixy="2.4103E-13" ixz="-1.912E-13" iyy="2.4511E-07" iyz="3.0329E-08" izz="4.2916E-07" />
       </inertial>
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0" />

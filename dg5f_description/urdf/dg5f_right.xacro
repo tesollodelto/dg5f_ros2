@@ -377,7 +377,7 @@
     <parent link="rl_dg_palm" />
     <child link="rl_dg_3_1" />
     <axis xyz="1 0 0" />
-    <limit lower="-0.6108652381980153" upper="0.6108652381980153" effort="2.0" velocity="7.853981633974483"/>
+    <limit lower="-0.4363323129985824" upper="0.4363323129985824" effort="2.0" velocity="7.853981633974483"/>
   </joint>
 
   <link name="rl_dg_3_2">

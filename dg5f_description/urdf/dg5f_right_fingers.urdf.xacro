@@ -14,9 +14,16 @@
   <xacro:macro name="dg5f_right_tip_default" params="prefix finger_num parent_link origin_xyz origin_rpy">
     <link name="${prefix}rl_dg_${finger_num}_tip">
       <inertial>
-        <origin xyz="0.0038063 5.479E-07 0.007157" rpy="0.0 0.0 0.0" />
-        <inertia ixx="3.2445E-07" ixy="2.1191E-12" ixz="1.3375E-08" iyy="1.9895E-07" iyz="-3.0731E-11" izz="2.5698E-07" />
-        <mass value="0.005" />
+        <xacro:if value="${finger_num == 1}">
+          <origin xyz="5.479E-07 0.007157 0.0038063" rpy="0.0 0.0 0.0" />
+          <inertia ixx="1.9895E-07" ixy="-3.0731E-11" ixz="2.1191E-12" iyy="2.5698E-07" iyz="1.3375E-08" izz="3.2445E-07" />
+          <mass value="0.005" />
+        </xacro:if>
+        <xacro:unless value="${finger_num == 1}">
+          <origin xyz="0.0038062910498208 5.47903831610297E-07 0.00715699051285251" rpy="0.0 0.0 0.0" />
+          <inertia ixx="3.24447323464583E-07" ixy="2.11907398040965E-12" ixz="1.337493321886E-08" iyy="1.98954959099231E-07" iyz="-3.07311776926212E-11" izz="2.56982145081954E-07" />
+          <mass value="0.005" />
+        </xacro:unless>
       </inertial>
       <visual>
         <origin xyz="0 0 0" rpy="${origin_rpy}" />
@@ -42,9 +49,16 @@
   <xacro:macro name="dg5f_right_tip_type1" params="prefix finger_num parent_link origin_xyz origin_rpy">
     <link name="${prefix}rl_dg_${finger_num}_tip">
       <inertial>
-        <origin xyz="0.0038063 5.479E-07 0.007157" rpy="0.0 0.0 0.0" />
-        <inertia ixx="3.2445E-07" ixy="2.1191E-12" ixz="1.3375E-08" iyy="1.9895E-07" iyz="-3.0731E-11" izz="2.5698E-07" />
-        <mass value="0.005" />
+        <xacro:if value="${finger_num == 1}">
+          <origin xyz="5.479E-07 0.007157 0.0038063" rpy="0.0 0.0 0.0" />
+          <inertia ixx="1.9895E-07" ixy="-3.0731E-11" ixz="2.1191E-12" iyy="2.5698E-07" iyz="1.3375E-08" izz="3.2445E-07" />
+          <mass value="0.005" />
+        </xacro:if>
+        <xacro:unless value="${finger_num == 1}">
+          <origin xyz="0.0038062910498208 5.47903831610297E-07 0.00715699051285251" rpy="0.0 0.0 0.0" />
+          <inertia ixx="3.24447323464583E-07" ixy="2.11907398040965E-12" ixz="1.337493321886E-08" iyy="1.98954959099231E-07" iyz="-3.07311776926212E-11" izz="2.56982145081954E-07" />
+          <mass value="0.005" />
+        </xacro:unless>
       </inertial>
       <visual>
         <origin xyz="0 0 0" rpy="${origin_rpy}" />
@@ -353,7 +367,7 @@
       <parent link="${prefix}rl_dg_palm" />
       <child link="${prefix}rl_dg_3_1" />
       <axis xyz="1 0 0" />
-      <limit lower="-0.6108652381980153" upper="0.6108652381980153" effort="2.0" velocity="7.853981633974483"/>
+      <limit lower="-0.4363323129985824" upper="0.4363323129985824" effort="2.0" velocity="7.853981633974483"/>
     </joint>
 
     <link name="${prefix}rl_dg_3_2">
